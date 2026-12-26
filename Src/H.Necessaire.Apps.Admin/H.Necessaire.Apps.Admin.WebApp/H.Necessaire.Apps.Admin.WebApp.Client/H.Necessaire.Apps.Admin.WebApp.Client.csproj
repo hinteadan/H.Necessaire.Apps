@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+		<StaticWebAssetProjectMode>Default</StaticWebAssetProjectMode>
+		<BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<WasmBuildNative>true</WasmBuildNative>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<TrimmerRootAssembly Include="DotNext" />
+		<TrimmerRootAssembly Include="DotNext.Threading" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="H.Necessaire.Runtime.Integration.BlazorWasm" Version="4.1.5" />
+		<PackageReference Include="H.Necessaire.Runtime.UI.Razor" Version="4.1.5" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Secrets\Embed\**\*.*" />
+		<EmbeddedResource Include="Version\Embed\**\*.*" />
+	</ItemGroup>
+
+	<Target Name="UpsertVersionFile" BeforeTargets="PreBuildEvent" Condition="'$(SkipCreateOrUpdateVersionFile)' != 'true'">
+
+		<Message Importance="high" Text="--- 🚦⚙️ STARTING PRE-BUILD: Building CLI Tool (*required for version cmd; include condition to avoid recursion ⛔♾️) ---" />
+		<Exec Command="dotnet build &quot;$(SolutionDir)H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp.csproj&quot; --configuration $(Configuration) -p:SkipCreateOrUpdateVersionFile=true" />
+		<Message Importance="high" Text="--- ✅🏁⚙️ FINISHED PRE-BUILD: Building CLI Tool ---" />
+
+		<Message Importance="high" Text="--- 🚦⚙️ STARTING PRE-BUILD: Upsert version.txt ---" />
+		<Exec Command="if not exist &quot;$(SolutionDir)H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp.Client/Version&quot; mkdir &quot;$(SolutionDir)H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp.Client/Version&quot;" />
+		<Exec Command="if not exist &quot;$(SolutionDir)H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp.Client/Version/Embed&quot; mkdir &quot;$(SolutionDir)H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp.Client/Version/Embed&quot;" />
+		<Exec Command="&quot;$(SolutionDir)H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp/bin/$(Configuration)/$(TargetFramework)/H.Necessaire.Apps.Admin.WebApp.exe&quot; version &quot;out=$(SolutionDir)H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp.Client/Version/Embed/version.txt&quot;" />
+		<Message Importance="high" Text="--- ✅🏁⚙️ FINISHED PRE-BUILD: Upsert version.txt ---" />
+
+	</Target>
+
+</Project>
