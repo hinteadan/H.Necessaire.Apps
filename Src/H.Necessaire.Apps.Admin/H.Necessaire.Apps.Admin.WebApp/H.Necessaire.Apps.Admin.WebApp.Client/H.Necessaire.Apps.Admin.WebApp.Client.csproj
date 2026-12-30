@@ -10,6 +10,7 @@
 
 	<PropertyGroup>
 		<WasmBuildNative>true</WasmBuildNative>
+		<WasmEnableHotReload>false</WasmEnableHotReload>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -18,8 +19,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="H.Necessaire.Runtime.Integration.BlazorWasm" Version="4.1.5" />
-		<PackageReference Include="H.Necessaire.Runtime.UI.Razor" Version="4.1.5" />
+		<ProjectReference Include="..\..\..\..\H.Necessaire\Src\H.Necessaire\H.Necessaire.Runtime.Integration.BlazorWasm\H.Necessaire.Runtime.Integration.BlazorWasm.csproj" />
+		<ProjectReference Include="..\..\..\..\H.Necessaire\Src\H.Necessaire\H.Necessaire.Runtime.UI.Razor\H.Necessaire.Runtime.UI.Razor.csproj" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
 	</ItemGroup>
 

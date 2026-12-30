@@ -1,0 +1,16 @@
+﻿@inherits HRazorComponentBase
+@inject NavigationManager navi
+
+<div class="flex-node-h">
+    <div class="flex-item-h h-crs-point" @onclick="GoHome">
+        <HImage Classes="flex-item" Url="@Assets["Img/necessaire_logo_w_margins_white.svg"]" Width=@($"{SizingUnit * 4}px") />
+        <div class="flex-item h-mrg cnt-c h-txt larger bold">H.Necessaire Admin</div>
+    </div>
+</div>
+
+@code {
+    void GoHome()
+    {
+        navi.NavigateTo("");
+    }
+}

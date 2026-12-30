@@ -19,7 +19,22 @@ namespace H.Necessaire.Apps.Admin.WebApp
 
         internal class ServerSideApp : HRazorApp
         {
-            public static readonly ServerSideApp Instance = new ServerSideApp();
+            public static readonly ServerSideApp Instance = new ServerSideApp().And(x => x.DependencyRegistry.Register<RuntimeConfig>(() => new RuntimeConfig
+            {
+                Values = [
+                    "App".ConfigWith(
+                        "Name".ConfigWith("H.Necessaire Admin WebApp API")
+                        , "Copyright".ConfigWith("Copyright © {year}. H.Necessaire Admin WebApp by Hintea Dan Alexandru. All rights reserved. {version}")
+                    )
+                    , "IronMen".ConfigWith(
+                        "FilePath".ConfigWith(Path.Combine("Secrets", "ironmen.json")),
+                        "PassFilePath".ConfigWith(Path.Combine("Secrets", "ironmen.pass.json"))
+                    )
+                    , "Cryptography".ConfigWith(
+                        "CaesarCipherKey".ConfigWithSecretFromEmbeddedResources("Cryptography.CaesarCipherKey.cfg.txt", typeof(Client.Routes).Assembly)
+                    )
+                ],
+            }));
         }
 
         public static async Task Main(string[] args)

@@ -1,0 +1,66 @@
+﻿@inherits HRazorComponentBase
+
+<HDefaultChrome>
+    <Header>
+        <AppHeader />
+    </Header>
+    <HeaderUserContent>
+        <div class="flex cnt-c">
+            <HAuthInfo Color="@Branding.LightTextColor" />
+        </div>
+    </HeaderUserContent>
+    <ChildContent>
+        @ChildContent
+    </ChildContent>
+    <FooterContent>
+        <div class="h-crs-point" @onclick="OnFooterClick">
+            <span>@RenderCopyrightLabel()</span>
+        </div>
+    </FooterContent>
+</HDefaultChrome>
+
+@if (isAppVersionModalOpen)
+{
+    <HSideModal Title="App Version Details" OnClosed="() => isAppVersionModalOpen = false">
+        <HCenteredContent>
+            <HAppVersionView />
+        </HCenteredContent>
+    </HSideModal>
+}
+
+@code {
+    [Parameter] public RenderFragment ChildContent { get; set; }
+
+    bool isAppVersionModalOpen = false;
+    H.Necessaire.Version appVersion = null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+
+        appVersion = await GetAppVersion() ?? H.Necessaire.Version.Unknown;
+    }
+
+    string RenderCopyrightLabel()
+    {
+        return
+            Config?.Get("App")?.Get("Copyright")?.ToString()?.Replace("{year}", DateTime.Today.Year.ToString())?.Replace("{version}", PrintAppVersion())
+            ??
+            $"Copyright © {DateTime.Today.Year}. H.Necessaire by Hintea Dan Alexandru. All rights reserved. {PrintAppVersion()}"
+            ;
+    }
+
+    string PrintAppVersion()
+    {
+        return
+            appVersion?.Number?.Semantic != null
+            ? $"v{appVersion.Number.Semantic}"
+            : string.Empty
+            ;
+    }
+
+    async Task OnFooterClick()
+    {
+        isAppVersionModalOpen = true;
+    }
+}

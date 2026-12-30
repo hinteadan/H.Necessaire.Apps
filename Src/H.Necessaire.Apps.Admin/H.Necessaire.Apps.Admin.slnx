@@ -1,4 +1,35 @@
 <Solution>
+  <Folder Name="/Deps/" />
+  <Folder Name="/Deps/H.Necessaire/">
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/Apps/H.Necessaire.AspNetCoreWebAppSample/H.Necessaire.AspNetCoreWebAppSample.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/Apps/H.Necessaire.Runtime.MAUIAppSample/H.Necessaire.Runtime.MAUIAppSample.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/CLI/H.Necessaire.CLI.Host/H.Necessaire.CLI.Host.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/CLI/H.Necessaire.CLI/H.Necessaire.CLI.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/CLI/H.Necessaire.Runtime.CLI/H.Necessaire.Runtime.CLI.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/CLI/H.Necessaire.Runtime.UI.CLI/H.Necessaire.Runtime.UI.CLI.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Dapper/H.Necessaire.Dapper.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Notification/H.Necessaire.Notification.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.RavenDB/H.Necessaire.RavenDB.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.Azure.CosmosDB/H.Necessaire.Runtime.Azure.CosmosDB.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.Google.FirestoreDB/H.Necessaire.Runtime.Google.FirestoreDB.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.Integration.AspNetCore/H.Necessaire.Runtime.Integration.AspNetCore.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.Integration.BlazorWasm/H.Necessaire.Runtime.Integration.BlazorWasm.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.Integration.DotNet/H.Necessaire.Runtime.Integration.DotNet.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.MAUI/H.Necessaire.Runtime.MAUI.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.RavenDB/H.Necessaire.Runtime.RavenDB.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.Sqlite/H.Necessaire.Runtime.Sqlite.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.SqlServer/H.Necessaire.Runtime.SqlServer.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime.UI.Razor/H.Necessaire.Runtime.UI.Razor.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Runtime/H.Necessaire.Runtime.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.Serialization/H.Necessaire.Serialization.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.WebHooks/H.Necessaire.WebHooks.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire.WebSockets/H.Necessaire.WebSockets.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/H.Necessaire/H.Necessaire.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/Modules/Runtime/CLI/H.Necessaire.Runtime.CLI.Common/H.Necessaire.Runtime.CLI.Common.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/Modules/Runtime/CLI/H.Necessaire.Runtime.CLI.UI/H.Necessaire.Runtime.CLI.UI.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/Modules/Runtime/UI/H.Necessaire.Runtime.UI/H.Necessaire.Runtime.UI.csproj" />
+    <Project Path="../../H.Necessaire/Src/H.Necessaire/Testicles/H.Necessaire.Testicles.Unit/H.Necessaire.Testicles.Unit.csproj" />
+  </Folder>
   <Project Path="H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp.Client/H.Necessaire.Apps.Admin.WebApp.Client.csproj" />
   <Project Path="H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp/H.Necessaire.Apps.Admin.WebApp.csproj" />
 </Solution>

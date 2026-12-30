@@ -7,15 +7,20 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\..\..\..\H.Necessaire\Src\H.Necessaire\CLI\H.Necessaire.CLI\H.Necessaire.CLI.csproj" />
+		<ProjectReference Include="..\..\..\..\H.Necessaire\Src\H.Necessaire\H.Necessaire.Runtime.Integration.AspNetCore\H.Necessaire.Runtime.Integration.AspNetCore.csproj" />
 		<ProjectReference Include="..\H.Necessaire.Apps.Admin.WebApp.Client\H.Necessaire.Apps.Admin.WebApp.Client.csproj" />
-		<PackageReference Include="H.Necessaire.CLI" Version="4.1.5" />
-		<PackageReference Include="H.Necessaire.Runtime.Integration.AspNetCore" Version="4.1.5" />
 		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="11.0.1" />
 	</ItemGroup>
 	
 	<ItemGroup>
 		<EmbeddedResource Include="Secrets\Embed\**\*.*" />
 		<EmbeddedResource Include="Version\Embed\**\*.*" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <Folder Include="wwwroot\AppIcon\" />
+	  <Folder Include="wwwroot\Img\" />
 	</ItemGroup>
 
 </Project>
