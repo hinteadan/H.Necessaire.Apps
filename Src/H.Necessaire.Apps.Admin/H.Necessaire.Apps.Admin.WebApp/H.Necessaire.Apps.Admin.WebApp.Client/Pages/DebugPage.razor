@@ -1,7 +1,6 @@
 ﻿@inherits HNecessaireAdminPageBase
 @implements IDebug
 @page "/dbg"
-@using H.Necessaire.Runtime.UI.Security
 
 <PageTitle>Debug Page</PageTitle>
 
@@ -19,28 +18,9 @@
     </div>
 </AppPageChrome>
 
-@if (showLogin)
-{
-    <HModalBackDrop OnClosed="() => showLogin = false">
-        <HWidget Header="@("Login".Render())" IconName="fa-fingerprint" ClassesForContent="h-modal-dialog-sizing flex h-pad">
-            <HLoginForm OnLoginSubmit="HandleLogin" />
-        </HWidget>
-    </HModalBackDrop>
-}
-
-
-
 @code {
-    bool showLogin = false;
     public async Task Debug()
     {
-        showLogin = true;
-    }
-
-    async Task HandleLogin(LoginCommand loginCommand)
-    {
-        var useCase = Get<ImAnHUISecurityUseCase>();
-
-        await useCase.AuthWithCredentials(loginCommand.Username, loginCommand.Password);
+        
     }
 }
