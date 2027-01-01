@@ -1,4 +1,5 @@
-﻿@inherits HNecessaireAdminPageBase
+﻿@using H.Necessaire.Serialization
+@inherits HNecessaireAdminPageBase
 @implements IDebug
 @page "/dbg"
 
@@ -16,9 +17,12 @@
         </div>
 
         <div class="flex h-mrg-up">
-            <HSecuredContent>
+            <HSecuredContent Context="securityContext">
                 <div class="flex-node cnt-c itm-c">
                     This content is secured
+                    <pre style="overflow: auto; width: 100%;">
+                        @securityContext.ToJsonObject(isPrettyPrinted: true)
+                    </pre>
                 </div>
             </HSecuredContent>
         </div>
