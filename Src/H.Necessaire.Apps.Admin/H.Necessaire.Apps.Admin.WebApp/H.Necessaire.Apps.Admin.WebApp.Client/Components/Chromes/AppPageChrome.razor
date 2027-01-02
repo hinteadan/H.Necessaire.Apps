@@ -10,6 +10,18 @@
         </div>
     </HeaderUserContent>
     <ChildContent>
+        <div class="flex-h wrp h-top-menu-shadow cnt-c itm-c" style="background-color: @Branding.SecondaryColorTranslucent.ToCssRGBA();">
+            @{
+                RenderFragment MenuItem(string label, string url) =>
+                    @<NavLink class="h-txt h-mrg h-pad" style="@($"color: {Branding.LightTextColor.ToCssRGBA()};")" href="@url" Match="@(url.IsEmpty() || url == "/" ? NavLinkMatch.All : NavLinkMatch.Prefix)">@label</NavLink>;
+            }
+            @MenuItem("Home", "")
+            @MenuItem("Roles & Permissions", "/dbg")
+            @if (isDebug)
+            {
+                @MenuItem("Debugger", "/dbg")
+            }
+        </div>
         @ChildContent
     </ChildContent>
     <FooterContent>
@@ -29,6 +41,11 @@
 }
 
 @code {
+#if DEBUG
+    const bool isDebug = true;
+#else
+    const bool isDebug = false;
+#endif
     [Parameter] public RenderFragment ChildContent { get; set; }
 
     bool isAppVersionModalOpen = false;
