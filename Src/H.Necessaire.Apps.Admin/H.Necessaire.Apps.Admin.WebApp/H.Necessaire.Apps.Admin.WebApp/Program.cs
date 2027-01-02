@@ -9,6 +9,11 @@ namespace H.Necessaire.Apps.Admin.WebApp
 {
     public class Program
     {
+#if DEBUG
+        const bool isDebug = true;
+#else
+        const bool isDebug = false;
+#endif
         internal class DepsGroup : ImADependencyGroup
         {
             public void RegisterDependencies(ImADependencyRegistry dependencyRegistry)
@@ -32,6 +37,17 @@ namespace H.Necessaire.Apps.Admin.WebApp
                     )
                     , "Cryptography".ConfigWith(
                         "CaesarCipherKey".ConfigWithSecretFromEmbeddedResources("Cryptography.CaesarCipherKey.cfg.txt", typeof(Client.Routes).Assembly)
+                    )
+                    , "RavenDbConnections".ConfigWith(
+                        "ClientCertificateFilePath".ConfigWithFilePath($"RavenDb.cert{(isDebug ? ".debug" : "")}.pfx", "Secrets")
+                        , "ClientCertificatePassword".ConfigWithValueFromFile($"RavenDb.cert.pass{(isDebug ? ".debug" : "")}.cfg.txt", "Secrets")
+                        , "DatabaseUrls".ConfigWith(
+                            "DefaultUrl".ConfigWithValueFromFile($"RavenDb.url{(isDebug ? ".debug" : "")}.cfg.txt", "Secrets")
+                        )
+                        , "DatabaseNames".ConfigWith(
+                            "Core".ConfigWithValueFromFile($"RavenDb.DBName.Core{(isDebug ? ".debug" : "")}.cfg.txt", "Secrets")
+                            , "Default".ConfigWithValueFromFile($"RavenDb.DBName.Default{(isDebug ? ".debug" : "")}.cfg.txt", "Secrets")
+                        )
                     )
                 ],
             }));
